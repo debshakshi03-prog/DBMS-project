@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Insurance Form</h2>
+
+<form method="POST">
+    {{ form.hidden_tag() }}
+
+    <div class="mb-3">
+        <label class="form-label">Farmer</label>
+        {{ form.farmer_id(class="form-control") }}
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Crop</label>
+        {{ form.crop_id(class="form-control") }}
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Policy Number</label>
+        {{ form.policy_number(class="form-control") }}
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Start Date</label>
+        {{ form.start_date(class="form-control") }}
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">End Date</label>
+        {{ form.end_date(class="form-control") }}
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Coverage Amount</label>
+        {{ form.coverage_amount(class="form-control") }}
+    </div>
+
+    <button class="btn btn-success">Save</button>
+</form>
+{% endblock %}

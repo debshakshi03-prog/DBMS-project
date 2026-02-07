@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="max-width:520px;margin:30px auto;">
+  <h3>Create Farmer Account</h3>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div style="color:red;">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <form method="POST" novalidate>
+    {{ form.hidden_tag() }}
+    <p>{{ form.name.label }}<br>{{ form.name(class="form-control") }}</p>
+    <p>{{ form.email.label }}<br>{{ form.email(class="form-control") }}</p>
+    <p>{{ form.password.label }}<br>{{ form.password(class="form-control") }}</p>
+    <p>{{ form.submit(class="btn btn-success") }}</p>
+  </form>
+  <p class="mt-2">Have account? <a href="{{ url_for('user.login') }}">Login</a></p>
+</div>
+{% endblock %}

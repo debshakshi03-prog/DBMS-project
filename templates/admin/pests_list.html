@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block body_class %}admin-dashboard-bg{% endblock %}
+
+{% block content %}
+<h2>Pests & Diseases</h2>
+
+<a href="{{ url_for('admin.pest_add') }}" class="btn btn-primary mb-3">Add Pest/Disease</a>
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Symptoms</th>
+      <th>Remedy</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for p in pests %}
+    <tr>
+      <td>{{ p['pest_id'] }}</td>
+      <td>{{ p['name'] }}</td>
+      <td>{{ p['type'] }}</td>
+      <td>{{ p['symptoms'][:80] if p['symptoms'] else '' }}</td>
+      <td>{{ p['remedy'][:80] if p['remedy'] else '' }}</td>
+      <td>
+        <a href="{{ url_for('admin.pest_edit', id=p['pest_id']) }}" class="btn btn-warning btn-sm">Edit</a>
+
+        <form action="{{ url_for('admin.pests_delete', id=p['pest_id']) }}" method="POST" style="display:inline;">
+          <button onclick="return confirm('Delete this pest/disease?')" class="btn btn-danger btn-sm">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

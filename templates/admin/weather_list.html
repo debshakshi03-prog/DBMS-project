@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Weather Records</h2>
+<a href="{{ url_for('admin.weather_add') }}" class="btn btn-primary mb-3">Add Weather</a>
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>ID</th><th>Farm</th><th>Date</th><th>Temp (°C)</th><th>Rainfall (mm)</th><th>Humidity (%)</th><th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for w in weather %}
+    <tr>
+      <td>{{ w.weather_id }}</td>
+      <td>{{ w.farm_location or w.farm_id }}</td>
+      <td>{{ w.date }}</td>
+      <td>{{ w.temperature }}</td>
+      <td>{{ w.rainfall }}</td>
+      <td>{{ w.humidity }}</td>
+      <td>
+        <a href="{{ url_for('admin.weather_edit', id=w.weather_id) }}" class="btn btn-sm btn-warning">Edit</a>
+        <form action="{{ url_for('admin.weather_delete', id=w.weather_id) }}" method="POST" style="display:inline;">
+          <button class="btn btn-sm btn-danger" onclick="return confirm('Delete record?')">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

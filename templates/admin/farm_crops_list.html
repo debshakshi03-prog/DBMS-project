@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block body_class %}admin-dashboard-bg{% endblock %}
+
+{% block content %}
+<h2>Farm Crops</h2>
+
+<a href="{{ url_for('admin.farm_crops_add') }}" class="btn btn-primary mb-3">Add Farm Crop</a>
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Farm</th>
+      <th>Crop</th>
+      <th>Season</th>
+      <th>Year</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in records %}
+      <tr>
+        <td>{{ r['farm_crop_id'] }}</td>
+        <td>{{ r.get('farm_name') or r.get('farm_id') }}</td>
+        <td>{{ r.get('crop_name') or r.get('crop_id') }}</td>
+        <td>{{ r['season'] }}</td>
+        <td>{{ r['year'] }}</td>
+        <td>
+          <a href="{{ url_for('admin.farm_crops_edit', id=r['farm_crop_id']) }}" class="btn btn-warning btn-sm">Edit</a>
+          <form action="{{ url_for('admin.farm_crops_delete', id=r['farm_crop_id']) }}" method="POST" style="display:inline;">
+            <button onclick="return confirm('Delete this record?')" class="btn btn-danger btn-sm">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

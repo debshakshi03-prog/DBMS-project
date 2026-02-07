@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block body_class %}admin-bg{% endblock %}
+
+{% block content %}
+
+<h2>Admin Login</h2>
+
+<form method="POST" novalidate>
+    {{ form.hidden_tag() }}
+
+    <p>
+        {{ form.email.label }}<br>
+        {{ form.email(class="form-control") }}
+    </p>
+
+    <p>
+        {{ form.password.label }}<br>
+        {{ form.password(class="form-control") }}
+    </p>
+
+    <p>
+        {{ form.submit(class="btn btn-primary") }}
+    </p>
+</form>
+
+{% endblock %}

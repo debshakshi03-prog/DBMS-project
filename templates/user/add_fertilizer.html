@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Add Fertilizer Usage</h2>
+
+<form method="POST">
+   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+ 
+
+    <label>Select Farm Crop:</label>
+    <select name="farm_crop_id">
+        {% for fc in farm_crops %}
+        <option value="{{ fc.farm_crop_id }}">
+            {{ fc.location }} - {{ fc.crop_name }}
+        </option>
+        {% endfor %}
+    </select><br><br>
+
+    <label>Select Fertilizer:</label>
+    <select name="fertilizer_id">
+        {% for f in fertilizers %}
+        <option value="{{ f.fertilizer_id }}">{{ f.name }}</option>
+        {% endfor %}
+    </select><br><br>
+
+    <label>Quantity (kg):</label>
+    <input type="number" name="quantity" required><br><br>
+
+    <label>Date Applied:</label>
+    <input type="date" name="date" required><br><br>
+
+    <button type="submit">Add Fertilizer</button>
+
+</form>
+
+{% endblock %}

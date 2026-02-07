@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Add New Task</h2>
+
+<form method="POST">
+
+    <label>Task Name:</label><br>
+    <input name="task_name"><br><br>
+
+    <label>Farm Name:</label><br>
+    <input name="farm"><br><br>
+
+    <label>Date:</label><br>
+    <input type="date" name="date"><br><br>
+
+    <button type="submit">Add Task</button>
+
+</form>
+
+<p><a href="{{ url_for('labor.tasks') }}">Back to Task List</a></p>
+
+{% endblock %}

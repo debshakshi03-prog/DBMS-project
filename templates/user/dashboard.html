@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block body_class %}user-panel{% endblock %}
+{% block content %}
+<div style="max-width:900px;margin:20px auto;">
+  <h2>Welcome, {{ username }}</h2>
+
+  <div style="display:flex;gap:12px;margin:16px 0;">
+    <a class="btn btn-outline-primary" href="{{ url_for('user.farms') }}">My Farms</a>
+    <a class="btn btn-outline-primary" href="{{ url_for('user.crops') }}">My Crops</a>
+    <a class="btn btn-outline-primary" href="{{ url_for('user.irrigation') }}">Irrigation</a>
+    <a class="btn btn-outline-primary" href="{{ url_for('user.fertilizers') }}">Fertilizers</a>
+    <a class="btn btn-outline-primary" href="{{ url_for('user.soil') }}">Soil Data</a>
+    <a class="btn btn-outline-primary" href="{{ url_for('user.schemes') }}">Gov. Schemes</a>
+    <a class="btn btn-danger" href="{{ url_for('user.logout') }}">Logout</a>
+  </div>
+
+  <div style="margin-top:20px;">
+    <h4>Your summary</h4>
+    <ul>
+      <li>Total farms: {{ stats.total_farms if stats.total_farms is not none else stats['total_farms'] }}</li>
+      <li>Total distinct crops: {{ stats.total_crops if stats.total_crops is not none else stats['total_crops'] }}</li>
+      <li>Irrigation events: {{ stats.irrigation_events if stats.irrigation_events is not none else stats['irrigation_events'] }}</li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

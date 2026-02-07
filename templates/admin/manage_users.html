@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block body_class %}manage-users-bg{% endblock %}
+
+{% block content %}
+
+<h2>Manage Users</h2>
+
+<table border="1" cellpadding="10" style="border-collapse: collapse;">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Address</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for user in users %}
+        <tr>
+            <td>{{ user.farmer_id }}</td>
+            <td>{{ user.name }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.phone }}</td>
+            <td>{{ user.address }}</td>
+
+            <td>
+                <!-- EDIT -->
+                <a href="{{ url_for('admin.edit_user', farmer_id=user.farmer_id) }}">Edit</a>
+
+                <!-- DELETE -->
+                <form action="{{ url_for('admin.delete_user', farmer_id=user.farmer_id) }}" 
+                      method="POST" style="display:inline;">
+                    <button type="submit" onclick="return confirm('Delete this user?')">Delete</button>
+                </form>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<br>
+<a href="{{ url_for('admin.add_user') }}">Add New User</a>
+
+{% endblock %}

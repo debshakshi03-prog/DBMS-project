@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Task Report</h2>
+
+{% if task %}
+<table border="1" cellpadding="10" style="border-collapse: collapse; width: 70%;">
+    <tr>
+        <th>Task ID</th>
+        <td>{{ task.task_id }}</td>
+    </tr>
+
+    <tr>
+        <th>Title</th>
+        <td>{{ task.title }}</td>
+    </tr>
+
+    <tr>
+        <th>Details</th>
+        <td>{{ task.details }}</td>
+    </tr>
+
+    <tr>
+        <th>Status</th>
+        <td>{{ task.status }}</td>
+    </tr>
+</table>
+
+<br>
+
+{% if task.status != "Completed" %}
+<form method="POST">
+    {{ csrf_token() }}
+    <button type="submit"
+            style="padding:10px 20px; background:green; color:white; border:none;">
+        Mark as Completed
+    </button>
+</form>
+{% endif %}
+
+<br>
+<a href="{{ url_for('labor.tasks') }}">⬅ Back to Tasks</a>
+
+{% else %}
+<p>No task found.</p>
+<a href="{{ url_for('labor.tasks') }}">Back to Task List</a>
+{% endif %}
+
+{% endblock %}

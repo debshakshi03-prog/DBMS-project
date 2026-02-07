@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="max-width:1000px;margin:20px auto;">
+  <h3>Soil Test Results</h3>
+  {% if rows %}
+    <table class="table table-bordered">
+      <thead><tr><th>ID</th><th>Farm Location</th><th>Test Date</th><th>pH</th><th>Nitrogen</th><th>Potassium</th><th>Phosphorus</th></tr></thead>
+      <tbody>
+      {% for r in rows %}
+        <tr>
+          <td>{{ r.soil_id }}</td>
+          <td>{{ r.location }}</td>
+          <td>{{ r.test_date }}</td>
+          <td>{{ r.ph_level }}</td>
+          <td>{{ r.nitrogen }}</td>
+          <td>{{ r.potassium }}</td>
+          <td>{{ r.phosphorus }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No soil data available.</p>
+  {% endif %}
+</div>
+{% endblock %}

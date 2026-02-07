@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="max-width:1000px;margin:20px auto;">
+  <h3>Irrigation History</h3>
+  {% if rows %}
+    <table class="table table-bordered">
+      <thead><tr><th>ID</th><th>Farm Location</th><th>Method</th><th>Date</th><th>Water Used</th></tr></thead>
+      <tbody>
+      {% for r in rows %}
+        <tr>
+          <td>{{ r.irrigation_id }}</td>
+          <td>{{ r.location }}</td>
+          <td>{{ r.method }}</td>
+          <td>{{ r.irrigation_date }}</td>
+          <td>{{ r.water_used }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No irrigation records found.</p>
+  {% endif %}
+</div>
+{% endblock %}

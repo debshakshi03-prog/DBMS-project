@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block body_class %}labor-panel{% endblock %}
+{% block content %}
+
+<h2>Labor Login</h2>
+
+<form method="POST">
+    <label>Username:</label><br>
+    <input name="username"><br><br>
+
+    <label>Password:</label><br>
+    <input type="password" name="password"><br><br>
+
+    <button type="submit">Login</button>
+</form>
+
+<p>Don't have an account? <a href="{{ url_for('labor.register') }}">Register here</a></p>
+
+{% endblock %}

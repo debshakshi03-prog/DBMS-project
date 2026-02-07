@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Market Price List</h2>
+
+<a href="{{ url_for('admin.market_price_add') }}" class="btn btn-primary mb-3">Add Price</a>
+
+<table class="table table-bordered">
+    <tr>
+        <th>ID</th>
+        <th>Crop</th>
+        <th>Date</th>
+        <th>Price</th>
+        <th>Market</th>
+        <th>Action</th>
+    </tr>
+
+    {% for p in prices %}
+    <tr>
+        <td>{{ p.market_id }}</td>
+        <td>{{ p.crop_name }}</td>
+        <td>{{ p.date }}</td>
+        <td>{{ p.price_per_unit }}</td>
+        <td>{{ p.market_location }}</td>
+
+        <td>
+            <a href="{{ url_for('admin.market_price_edit', id=p.market_id) }}" class="btn btn-warning btn-sm">Edit</a>
+            <form action="{{ url_for('admin.market_price_delete', id=p.market_id) }}" method="POST" style="display:inline;">
+                <button onclick="return confirm('Delete this record?')" class="btn btn-danger btn-sm">
+                    Delete
+                </button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

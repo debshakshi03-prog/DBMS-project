@@ -1,0 +1,76 @@
+<nav style="padding: 10px; background: #eee; font-size: 17px;">
+
+    <!-- Home -->
+    <a href="{{ url_for('index') }}">Home</a> |
+
+    <!-- ---------------- Admin Section ---------------- -->
+    <strong>Admin:</strong>
+    <a href="{{ url_for('admin.login') }}">Login</a> |
+    <a href="{{ url_for('admin.dashboard') }}">Dashboard</a> |
+    <a href="{{ url_for('admin.manage_users') }}">Manage Users</a> |
+    <a href="{{ url_for('admin.equipment_list') }}">Equipment</a> |
+<a href="{{ url_for('admin.equipment_add') }}">Add Equipment</a> |
+<a href="{{ url_for('admin.farm_crops_list') }}">Farm Crops</a> |
+<a href="{{ url_for('admin.farm_crops_add') }}">Add Farm Crop</a> |
+
+<!-- Admin section insert near other admin links -->
+<a href="{{ url_for('admin.pests_list') }}">Pests</a> |
+<a href="{{ url_for('admin.pest_add') }}">Add Pest</a> |
+| <a href="{{ url_for('admin.weather_list') }}">Weather</a>
+| <a href="{{ url_for('admin.weather_add') }}">Add Weather</a>
+| <a href="{{ url_for('admin.weather_charts') }}">Weather Charts</a>
+| <a href="{{ url_for('admin.weather_analytics') }}">Weather Analytics</a>
+
+<a href="{{ url_for('admin.market_price_list') }}">Market Prices</a> |
+<a href="{{ url_for('admin.market_price_add') }}">Add Market Price</a> |
+
+
+<a href="{{ url_for('admin.insurance_list') }}">Insurance</a> |
+<a href="{{ url_for('admin.insurance_add') }}">Add Insurance</a> |
+
+<a href="{{ url_for('admin.sales_list') }}">Sales</a> |
+    <a href="{{ url_for('admin.sales_add') }}">Add Sale</a> |
+    <a href="{{ url_for('admin.farm_pest_list') }}">Pest Records</a> |
+<a href="{{ url_for('admin.farm_pest_add') }}">Add Pest Record</a> |
+
+<a href="{{ url_for('admin.equipment_allocation_list') }}">Equipment Allocation</a> |
+<a href="{{ url_for('admin.equipment_allocation_add') }}">Add Allocation</a> |
+
+
+    <a href="{{ url_for('admin.add_user') }}">Add User</a> |
+    
+    <!-- ---------------- User Section ---------------- -->
+    <strong>User:</strong>
+    <a href="{{ url_for('user.login') }}">Login</a> |
+    <a href="{{ url_for('user.dashboard') }}">Dashboard</a> |
+    <a href="{{ url_for('user.farms') }}">Farms</a> |
+    <a href="{{ url_for('user.crops') }}">Crops</a> |
+    <a href="{{ url_for('user.add_crop') }}">Add Crop</a> |
+
+
+
+
+
+
+
+
+    <a href="{{ url_for('user.irrigation') }}">Irrigation</a> |
+    <a href="{{ url_for('user.add_irrigation') }}">Add Irrigation</a> |
+    <a href="{{ url_for('user.soil') }}">Soil</a> |
+    <a href="{{ url_for('user.add_soil') }}">Add Soil Test</a> |
+    <a href="{{ url_for('user.fertilizers') }}">Fertilizer</a> |
+    <a href="{{ url_for('user.add_fertilizer') }}">Add Fertilizer</a> |
+    <a href="{{ url_for('user.schemes') }}">Schemes</a> |
+
+    <!-- ---------------- Labor Section ---------------- -->
+    <strong>Labor:</strong>
+    <a href="{{ url_for('labor.login') }}">Login</a> |
+    <a href="{{ url_for('labor.register') }}">Register</a> |
+    <a href="{{ url_for('labor.dashboard') }}">Dashboard</a> |
+    <a href="{{ url_for('labor.tasks') }}">Tasks</a> |
+    <a href="{{ url_for('labor.add_task') }}">Add Task</a> |
+
+    <!-- Logout -->
+    <a href="{{ url_for('user.logout') }}">Logout</a>
+
+</nav>

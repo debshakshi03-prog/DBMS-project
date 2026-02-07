@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block body_class %}user-panel{% endblock %}
+{% block content %}
+<div style="max-width:1000px;margin:20px auto;">
+  <h3>My Farms</h3>
+  {% if farms %}
+    <table class="table table-bordered">
+      <thead><tr><th>ID</th><th>Location</th><th>Size</th><th>Soil Type</th></tr></thead>
+      <tbody>
+      {% for f in farms %}
+        <tr>
+          <td>{{ f.farm_id }}</td>
+          <td>{{ f.location }}</td>
+          <td>{{ f.size }}</td>
+          <td>{{ f.soil_type }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No farms found for your account.</p>
+  {% endif %}
+</div>
+{% endblock %}

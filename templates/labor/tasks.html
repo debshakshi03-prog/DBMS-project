@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block body_class %}labor-panel{% endblock %}
+{% block content %}
+
+<h2>My Tasks</h2>
+
+{% if tasks %}
+<table border="1" cellpadding="10">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Farm</th>
+        <th>Date</th>
+        <th>Status</th>
+    </tr>
+    {% for t in tasks %}
+    <tr>
+        <td>{{ t.task_id }}</td>
+        <td>{{ t.task_name }}</td>
+        <td>{{ t.farm }}</td>
+        <td>{{ t.date }}</td>
+        <td>{{ t.status }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No tasks assigned.</p>
+{% endif %}
+
+<p><a href="{{ url_for('labor.add_task') }}">Add Task</a></p>
+
+{% endblock %}

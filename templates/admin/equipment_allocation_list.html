@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Equipment Allocation Records</h2>
+
+<a href="{{ url_for('admin.equipment_allocation_add') }}" class="btn btn-primary mb-3">
+    Add Allocation
+</a>
+
+<table class="table table-bordered">
+    <tr>
+        <th>ID</th>
+        <th>Equipment</th>
+        <th>Farm</th>
+        <th>Start Date</th>
+        <th>End Date</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for r in records %}
+    <tr>
+        <td>{{ r.allocation_id }}</td>
+        <td>{{ r.equipment_name }}</td>
+        <td>{{ r.farm_location }}</td>
+        <td>{{ r.start_date }}</td>
+        <td>{{ r.end_date }}</td>
+
+        <td>
+            <a href="{{ url_for('admin.equipment_allocation_edit', id=r.allocation_id) }}"
+               class="btn btn-warning btn-sm">Edit</a>
+
+            <form action="{{ url_for('admin.equipment_allocation_delete', id=r.allocation_id) }}"
+                  style="display:inline;" method="POST">
+                <button onclick="return confirm('Delete this allocation?')"
+                        class="btn btn-danger btn-sm">
+                    Delete
+                </button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

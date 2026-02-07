@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Equipment Allocation Form</h2>
+
+<form method="POST">
+    {{ form.hidden_tag() }}
+
+    <div class="mb-3">
+        {{ form.equipment_id.label }}
+        {{ form.equipment_id(class="form-control") }}
+    </div>
+
+    <div class="mb-3">
+        {{ form.farm_id.label }}
+        {{ form.farm_id(class="form-control") }}
+    </div>
+
+    <div class="mb-3">
+        {{ form.start_date.label }}
+        {{ form.start_date(class="form-control") }}
+    </div>
+
+    <div class="mb-3">
+        {{ form.end_date.label }}
+        {{ form.end_date(class="form-control") }}
+    </div>
+
+    {{ form.submit(class="btn btn-success") }}
+</form>
+{% endblock %}

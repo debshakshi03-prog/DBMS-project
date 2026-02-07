@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block body_class %}home-panel{% endblock %}
+{% block content %}
+
+<h2>Welcome to Smart Agriculture System</h2>
+
+<p>Select your panel:</p>
+
+<ul>
+    <li><a href="{{ url_for('admin.login') }}">Admin Login</a></li>
+    <li><a href="{{ url_for('user.login') }}">User Login</a></li>
+</ul>
+
+{% endblock %}

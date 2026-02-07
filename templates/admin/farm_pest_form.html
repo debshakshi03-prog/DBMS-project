@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Farm Pest Record Form</h2>
+
+<form method="POST">
+    {{ form.hidden_tag() }}
+
+    <div class="mb-3">
+        {{ form.farm_crop_id.label }}
+        {{ form.farm_crop_id(class="form-control") }}
+    </div>
+
+    <div class="mb-3">
+        {{ form.pest_id.label }}
+        {{ form.pest_id(class="form-control") }}
+    </div>
+
+    <div class="mb-3">
+        {{ form.detection_date.label }}
+        {{ form.detection_date(class="form-control") }}
+    </div>
+
+    <div class="mb-3">
+        {{ form.treatment.label }}
+        {{ form.treatment(class="form-control") }}
+    </div>
+
+    {{ form.submit(class="btn btn-success") }}
+</form>
+{% endblock %}

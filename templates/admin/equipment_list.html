@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block body_class %}admin-dashboard-bg{% endblock %}
+
+{% block content %}
+<h2>Equipment List</h2>
+
+<a href="{{ url_for('admin.equipment_add') }}" class="btn btn-primary mb-3">
+    Add Equipment
+</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Purchase Date</th>
+            <th>Cost</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for e in equipment %}
+        <tr>
+            <td>{{ e['equipment_id'] }}</td>
+            <td>{{ e['name'] }}</td>
+            <td>{{ e['type'] }}</td>
+            <td>{{ e['purchase_date'] }}</td>
+            <td>{{ e['cost'] }}</td>
+
+            <td>
+                <!-- EDIT -->
+                <a href="{{ url_for('admin.equipment_edit', id=e['equipment_id']) }}"
+                   class="btn btn-warning btn-sm">
+                    Edit
+                </a>
+
+                <!-- DELETE -->
+                <form action="{{ url_for('admin.equipment_delete', id=e['equipment_id']) }}"
+                      method="POST" style="display:inline;">
+                    <button onclick="return confirm('Delete equipment?')"
+                            class="btn btn-danger btn-sm">
+                        Delete
+                    </button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

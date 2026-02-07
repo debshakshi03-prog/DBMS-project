@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ 'Edit' if form.date.data else 'Add' }} Weather Record</h2>
+
+<form method="POST">
+  {{ form.hidden_tag() }}
+
+  <div class="mb-3">
+    {{ form.farm_id.label }}<br>
+    {{ form.farm_id(class="form-control") }}
+  </div>
+
+  <div class="mb-3">
+    {{ form.date.label }}<br>
+    {{ form.date(class="form-control") }}
+  </div>
+
+  <div class="mb-3">
+    {{ form.temperature.label }}<br>
+    {{ form.temperature(class="form-control") }}
+  </div>
+
+  <div class="mb-3">
+    {{ form.rainfall.label }}<br>
+    {{ form.rainfall(class="form-control") }}
+  </div>
+
+  <div class="mb-3">
+    {{ form.humidity.label }}<br>
+    {{ form.humidity(class="form-control") }}
+  </div>
+
+  <div class="mb-3">
+    {{ form.submit(class="btn btn-primary") }}
+  </div>
+</form>
+{% endblock %}

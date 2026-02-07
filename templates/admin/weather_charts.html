@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-center">Weather Analytics Dashboard</h2>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <h5>Temperature Trend (°C)</h5>
+            <canvas id="tempChart" height="200"></canvas>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <h5>Rainfall Trend (mm)</h5>
+            <canvas id="rainChart" height="200"></canvas>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <h5>Humidity Trend (%)</h5>
+            <canvas id="humChart" height="200"></canvas>
+        </div>
+    </div>
+</div>
+
+<script>
+    const dates = {{ dates|tojson|safe }};
+    const temps = {{ temps|tojson|safe }};
+    const rain = {{ rain|tojson|safe }};
+    const hum = {{ hum|tojson|safe }};
+
+    // Debug: print arrays to console so you can inspect values
+    console.log("dates:", dates);
+    console.log("temps:", temps);
+    console.log("rain:", rain);
+    console.log("hum:", hum);
+
+    function createLine(ctx, label, data, borderColor, bgColor) {
+        return new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: dates,
+                datasets: [{
+                    label: label,
+                    data: data,
+                    borderColor: borderColor,
+                    backgroundColor: bgColor,
+                    fill: true,
+                    tension: 0.3,
+                    pointRadius: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: { x: { display: true }, y: { beginAtZero: true } }
+            }
+        });
+    }
+
+    // Temperature
+    createLine(
+        document.getElementById('tempChart').getContext('2d'),
+        'Temperature (°C)', temps, 'rgba(220,20,60,1)', 'rgba(220,20,60,0.15)'
+    );
+
+    // Rainfall
+    new Chart(document.getElementById('rainChart').getContext('2d'), {
+        type: 'bar',
+        data: { labels: dates, datasets: [{ label: 'Rainfall (mm)', data: rain, backgroundColor: 'rgba(0,123,255,0.6)' }] },
+        options: { responsive: true, maintainAspectRatio: false, scales: { x: { display: true }, y: { beginAtZero: true } } }
+    });
+
+    // Humidity
+    createLine(
+        document.getElementById('humChart').getContext('2d'),
+        'Humidity (%)', hum, 'rgba(34,139,34,1)', 'rgba(34,139,34,0.12)'
+    );
+</script>
+
+{% endblock %}

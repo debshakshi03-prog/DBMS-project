@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="max-width:900px;margin:20px auto;">
+  <h3>Government Schemes</h3>
+  {% if schemes %}
+    <ul>
+      {% for s in schemes %}
+        <li><strong>{{ s.name }}</strong> — {{ s.description }} (benefit: {{ s.benefit_amount }})</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No schemes found.</p>
+  {% endif %}
+</div>
+{% endblock %}

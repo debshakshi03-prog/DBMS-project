@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="max-width:1000px;margin:20px auto;">
+  <h3>Fertilizer Usage</h3>
+  {% if rows %}
+    <table class="table table-striped">
+      <thead><tr><th>ID</th><th>Farm Location</th><th>Fertilizer</th><th>Quantity</th><th>Date Applied</th></tr></thead>
+      <tbody>
+      {% for r in rows %}
+        <tr>
+          <td>{{ r.usage_id }}</td>
+          <td>{{ r.location }}</td>
+          <td>{{ r.fertilizer_name }}</td>
+          <td>{{ r.quantity }}</td>
+          <td>{{ r.date_applied }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No fertilizer usage records.</p>
+  {% endif %}
+</div>
+{% endblock %}

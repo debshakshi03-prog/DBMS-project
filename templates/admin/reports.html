@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Reports Dashboard</h2>
+
+<p>Select a report type:</p>
+
+<a href="{{ url_for('admin.weather_charts') }}" class="btn btn-primary">Weather Analytics</a>
+<a href="{{ url_for('admin.farm_crops_list') }}" class="btn btn-success">Farm Crop Summary</a>
+<a class="btn btn-secondary">More Reports Coming Soon...</a>
+
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Market Price Form</h2>
+
+<form method="POST">
+    {{ form.hidden_tag() }}
+
+    <label>Crop</label>
+    {{ form.crop_id(class="form-control") }}
+
+    <label>Date</label>
+    {{ form.date(class="form-control") }}
+
+    <label>Price Per Unit</label>
+    {{ form.price_per_unit(class="form-control") }}
+
+    <label>Market Location</label>
+    {{ form.market_location(class="form-control") }}
+
+    <br>
+    <button class="btn btn-success">Save</button>
+</form>
+
+{% endblock %}

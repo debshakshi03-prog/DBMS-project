@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Farm Pest Records</h2>
+
+<a href="{{ url_for('admin.farm_pest_add') }}" class="btn btn-primary mb-3">Add Record</a>
+
+<table class="table table-bordered">
+    <tr>
+        <th>ID</th>
+        <th>Crop</th>
+        <th>Pest</th>
+        <th>Date</th>
+        <th>Treatment</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for r in records %}
+    <tr>
+        <td>{{ r.record_id }}</td>
+        <td>{{ r.crop_name }} ({{ r.season }} {{ r.year }})</td>
+        <td>{{ r.pest_name }}</td>
+        <td>{{ r.detection_date }}</td>
+        <td>{{ r.treatment }}</td>
+
+        <td>
+            <a href="{{ url_for('admin.farm_pest_edit', id=r.record_id) }}" class="btn btn-warning btn-sm">Edit</a>
+
+            <form action="{{ url_for('admin.farm_pest_delete', id=r.record_id) }}" method="POST" style="display:inline;">
+                <button class="btn btn-danger btn-sm" onclick="return confirm('Delete record?')">Delete</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Add Crop</h2>
+
+<form method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+
+    <label>Select Farm:</label>
+    <select name="farm_id">
+        {% for f in farms %}
+        <option value="{{ f.farm_id }}">{{ f.location }} ({{ f.size }} acres)</option>
+        {% endfor %}
+    </select><br><br>
+
+    <label>Select Crop:</label>
+    <select name="crop_id">
+        {% for c in crops %}
+        <option value="{{ c.crop_id }}">{{ c.crop_name }}</option>
+        {% endfor %}
+    </select><br><br>
+
+    <label>Season:</label>
+    <input type="text" name="season" required><br><br>
+
+    <label>Year:</label>
+    <input type="number" name="year" required><br><br>
+
+    <button type="submit">Add Crop</button>
+</form>
+
+{% endblock %}
